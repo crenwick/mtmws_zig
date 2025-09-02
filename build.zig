@@ -10,11 +10,12 @@ pub fn build(b: *std.Build) void {
     const mb = MicroBuild.init(b, mz_dep) orelse return;
 
     const firmware = mb.add_firmware(.{
-        .name = "microzig",
+        .name = "computer_card",
         .target = mb.ports.rp2xxx.boards.raspberrypi.pico,
         .optimize = .ReleaseSmall,
         .root_source_file = b.path("src/main.zig"),
     });
 
     mb.install_firmware(firmware, .{});
+    mb.install_firmware(firmware, .{ .format = .elf });
 }
